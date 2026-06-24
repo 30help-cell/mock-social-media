@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MockSocial</title>
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-color: #1da1f2;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-main: #0f1419;
+            --text-muted: #536471;
+            --border-color: #eff3f4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 20px;
+            gap: 20px;
+            padding: 0 15px;
+        }
+
+        /* Sidebar navigation */
+        .sidebar {
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #e8f5fe;
+            color: var(--primary-color);
+        }
+
+        /* Main Feed */
+        .feed {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .feed-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Create Post Area */
+        .create-post {
+            padding: 20px;
+            border-bottom: 10px solid var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .create-post textarea {
+            width: 100%;
+            border: none;
+            resize: none;
+            font-size: 18px;
+            outline: none;
+            min-height: 80px;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-post {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-post:hover {
+            background-color: #1a91da;
+        }
+
+        /* Individual Posts */
+        .post {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+
+        .post:hover {
+            background-color: #f7f9f9;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .author-info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .author-name {
+            font-weight: bold;
+        }
+
+        .author-handle {
+            color: var(--text-muted);
+        }
+
+        .post-content {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            margin-left: 50px;
+        }
+
+        .post-footer {
+            display: flex;
+            gap: 30px;
+            margin-left: 50px;
+            color: var(--text-muted);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover, .action-btn.liked {
+            color: #e0245e;
+        }
+
+        /* Right Trending Column */
+        .trending {
+            width: 300px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .trending-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .trend-item {
+            margin-bottom: 15px;
+        }
+
+        .trend-category {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .trend-topic {
+            font-weight: bold;
+            margin: 3px 0;
+        }
+        
+        .trend-volume {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">MockSocial</div>
+            <div class="nav-item">🏠 Home</div>
+            <div class="nav-item">🔍 Explore</div>
+            <div class="nav-item">🔔 Notifications</div>
+            <div class="nav-item">✉️ Messages</div>
+            <div class="nav-item">👤 Profile</div>
+        </aside>
+
+        <main class="feed">
+            <div class="feed-header">Home</div>
+            
+            <div class="create-post">
+                <textarea id="postInput" placeholder="What's happening?"></textarea>
+                <div class="post-actions">
+                    <button class="btn-post" onclick="createPost()">Post</button>
+                </div>
+            </div>
+
+            <div id="postsContainer">
+                </div>
+        </main>
+
+        <aside class="trending">
+            <div class="trending-title">What's happening</div>
+            
+            <div class="trend-item">
+                <div class="trend-category">Technology · Trending</div>
+                <div class="trend-topic">#WebDevelopment</div>
+                <div class="trend-volume">125K posts</div>
+            </div>
+            
+            <div class="trend-item">
+                <div class="trend-category">Entertainment · Trending</div>
+                <div class="trend-topic">New Sci-Fi Movie</div>
+                <div class="trend-volume">84K posts</div>
+            </div>
+
+            <div class="trend-item">
+                <div class="trend-category">Sports · Live</div>
+                <div class="trend-topic">Championship Finals</div>
+                <div class="trend-volume">210K posts</div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Pre-loaded dummy data to make the feed look active
+        let posts = [
+            {
+                id: 1,
+                authorName: "Jane Developer",
+                authorHandle: "@janecodes",
+                initial: "J",
+                color: "#ff5722",
+                content: "Just finished building my first single-page application! The feeling of seeing your code finally work without errors is unmatched. 🚀💻",
+                likes: 42,
+                isLiked: false
+            },
+            {
+                id: 2,
+                authorName: "Alex Smith",
+                authorHandle: "@alex_smith99",
+                initial: "A",
+                color: "#4caf50",
+                content: "Anyone else drink way too much coffee when debugging, or is it just me? ☕😵‍💫",
+                likes: 108,
+                isLiked: false
+            }
+        ];
+
+        // The current user making posts
+        const currentUser = {
+            authorName: "You",
+            authorHandle: "@guest_user",
+            initial: "Y",
+            color: "#1da1f2"
+        };
+
+        // Function to render all posts to the HTML
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = ''; // Clear existing posts
+
+            posts.forEach(post => {
+                const postElement = document.createElement('div');
+                postElement.className = 'post';
+                
+                // Set the heart icon depending on like status
+                const heartIcon = post.isLiked ? '❤️' : '🤍';
+                const likeClass = post.isLiked ? 'action-btn liked' : 'action-btn';
+
+                postElement.innerHTML = `
+                    <div class="post-header">
+                        <div class="author-info">
+                            <div class="avatar" style="background-color: ${post.color}">${post.initial}</div>
+                            <div>
+                                <span class="author-name">${post.authorName}</span>
+                                <span class="author-handle">${post.authorHandle}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        ${post.content}
+                    </div>
+                    <div class="post-footer">
+                        <button class="action-btn">💬 Reply</button>
+                        <button class="action-btn">🔁 Repost</button>
+                        <button class="${likeClass}" onclick="toggleLike(${post.id})">
+                            ${heartIcon} ${post.likes}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(postElement);
+            });
+        }
+
+        // Function to handle creating a new post
+        function createPost() {
+            const input = document.getElementById('postInput');
+            const content = input.value.trim();
+
+            if (content === "") {
+                alert("Please write something before posting!");
+                return;
+            }
+
+            // Create a new post object
+            const newPost = {
+                id: Date.now(), // simple unique ID based on timestamp
+                authorName: currentUser.authorName,
+                authorHandle: currentUser.authorHandle,
+                initial: currentUser.initial,
+                color: currentUser.color,
+                content: content,
+                likes: 0,
+                isLiked: false
+            };
+
+            // Add new post to the BEGINNING of the array
+            posts.unshift(newPost);
+
+            // Clear input and re-render
+            input.value = "";
+            renderPosts();
+        }
+
+        // Function to handle liking/unliking a post
+        function toggleLike(postId) {
+            // Find the post by ID
+            const post = posts.find(p => p.id === postId);
+            
+            if (post) {
+                if (post.isLiked) {
+                    post.likes -= 1;
+                    post.isLiked = false;
+                } else {
+                    post.likes += 1;
+                    post.isLiked = true;
+                }
+                renderPosts();
+            }
+        }
+
+        // Initial render when the page loads
+        renderPosts();
+    </script>
+</body>
+</html>
