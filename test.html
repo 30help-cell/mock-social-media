@@ -3,405 +3,293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MockSocial</title>
+    <title>Department of the Treasury | Secure Portal</title>
     <style>
         /* CSS Styling */
         :root {
-            --primary-color: #1da1f2;
-            --bg-color: #f0f2f5;
-            --card-bg: #ffffff;
-            --text-main: #0f1419;
-            --text-muted: #536471;
-            --border-color: #eff3f4;
+            --gov-blue: #0A2540;
+            --gov-blue-light: #1A3A5F;
+            --gold: #D4AF37;
+            --text-light: #F5F5F5;
+            --danger-red: #D32F2F;
+            --success-green: #388E3C;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-        }
-
-        /* Layout */
-        .container {
-            display: flex;
-            width: 100%;
-            max-width: 1000px;
-            margin-top: 20px;
-            gap: 20px;
-            padding: 0 15px;
-        }
-
-        /* Sidebar navigation */
-        .sidebar {
-            width: 250px;
+            background-color: #e0e4e8;
+            color: #333;
             display: flex;
             flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Navigation */
+        .header {
+            background-color: var(--gov-blue);
+            color: var(--text-light);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--gold);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
             gap: 15px;
         }
 
-        .logo {
-            font-size: 24px;
+        .seal {
+            width: 50px;
+            height: 50px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             font-weight: bold;
-            color: var(--primary-color);
+            color: var(--gov-blue);
+            font-size: 24px;
+            border: 2px solid white;
+        }
+
+        .title {
+            font-size: 22px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #ccc;
+            letter-spacing: 2px;
+        }
+
+        /* Main Content Area */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: radial-gradient(circle at center, #ffffff 0%, #d4d9df 100%);
+        }
+
+        /* Security Card */
+        .secure-card {
+            background-color: white;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            border: 1px solid #ccc;
+        }
+
+        .card-header {
+            background-color: var(--gov-blue-light);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--danger-red);
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge-restricted {
+            display: inline-block;
+            background-color: var(--danger-red);
+            color: white;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        /* Form Elements */
+        .form-group {
             margin-bottom: 20px;
         }
 
-        .nav-item {
-            padding: 12px 15px;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .nav-item:hover {
-            background-color: #e8f5fe;
-            color: var(--primary-color);
-        }
-
-        /* Main Feed */
-        .feed {
-            flex: 1;
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            min-height: 100vh;
-            overflow: hidden;
-        }
-
-        .feed-header {
-            padding: 15px 20px;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        /* Create Post Area */
-        .create-post {
-            padding: 20px;
-            border-bottom: 10px solid var(--bg-color);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .create-post textarea {
-            width: 100%;
-            border: none;
-            resize: none;
-            font-size: 18px;
-            outline: none;
-            min-height: 80px;
-        }
-
-        .post-actions {
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .btn-post {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-post:hover {
-            background-color: #1a91da;
-        }
-
-        /* Individual Posts */
-        .post {
-            padding: 20px;
-            border-bottom: 1px solid var(--border-color);
-            transition: background 0.2s;
-        }
-
-        .post:hover {
-            background-color: #f7f9f9;
-        }
-
-        .post-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .author-info {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .avatar {
-            width: 40px;
-            height: 40px;
-            background-color: #ccc;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: white;
-        }
-
-        .author-name {
-            font-weight: bold;
-        }
-
-        .author-handle {
-            color: var(--text-muted);
-        }
-
-        .post-content {
-            font-size: 16px;
-            line-height: 1.5;
-            margin-bottom: 15px;
-            margin-left: 50px;
-        }
-
-        .post-footer {
-            display: flex;
-            gap: 30px;
-            margin-left: 50px;
-            color: var(--text-muted);
-        }
-
-        .action-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
+        .form-group label {
+            display: block;
             font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: color 0.2s;
-        }
-
-        .action-btn:hover, .action-btn.liked {
-            color: #e0245e;
-        }
-
-        /* Right Trending Column */
-        .trending {
-            width: 300px;
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 20px;
-            height: fit-content;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .trending-title {
-            font-size: 18px;
             font-weight: bold;
-            margin-bottom: 15px;
+            color: var(--gov-blue);
+            margin-bottom: 8px;
         }
 
-        .trend-item {
-            margin-bottom: 15px;
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: #f9f9f9;
         }
 
-        .trend-category {
-            font-size: 12px;
-            color: var(--text-muted);
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gov-blue);
+            box-shadow: 0 0 5px rgba(10, 37, 64, 0.3);
         }
 
-        .trend-topic {
+        .btn-submit {
+            width: 100%;
+            background-color: var(--gov-blue);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
             font-weight: bold;
-            margin: 3px 0;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s;
         }
-        
-        .trend-volume {
+
+        .btn-submit:hover {
+            background-color: var(--gov-blue-light);
+        }
+
+        /* Terminal/Security Status Console */
+        .status-console {
+            margin-top: 20px;
+            background-color: #111;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            border-radius: 4px;
             font-size: 12px;
-            color: var(--text-muted);
+            height: 100px;
+            overflow-y: hidden;
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--gov-blue);
+            color: #888;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <aside class="sidebar">
-            <div class="logo">MockSocial</div>
-            <div class="nav-item">🏠 Home</div>
-            <div class="nav-item">🔍 Explore</div>
-            <div class="nav-item">🔔 Notifications</div>
-            <div class="nav-item">✉️ Messages</div>
-            <div class="nav-item">👤 Profile</div>
-        </aside>
+    <header class="header">
+        <div class="brand">
+            <div class="seal">★</div>
+            <div>
+                <div class="title">Department of the Treasury</div>
+                <div class="subtitle">Global Financial Security Network</div>
+            </div>
+        </div>
+        <div style="font-size: 14px; font-weight: bold;">🔒 Secure Connection 256-bit</div>
+    </header>
 
-        <main class="feed">
-            <div class="feed-header">Home</div>
+    <main class="main-container">
+        <div class="secure-card">
+            <div class="card-header">
+                <h2>Authorized Access Portal</h2>
+                <div class="badge-restricted">RESTRICTED SYSTEM</div>
+            </div>
             
-            <div class="create-post">
-                <textarea id="postInput" placeholder="What's happening?"></textarea>
-                <div class="post-actions">
-                    <button class="btn-post" onclick="createPost()">Post</button>
+            <div class="card-body">
+                <p style="font-size: 12px; color: #666; margin-bottom: 20px; text-align: center;">
+                    Warning: You are accessing a U.S. Government information system. Unauthorized access is strictly prohibited and subject to criminal prosecution.
+                </p>
+
+                <div class="form-group">
+                    <label for="govId">Government ID / Clearance Token</label>
+                    <input type="text" id="govId" placeholder="Enter 16-digit alphanumeric ID" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="passcode">Biometric PIN / Passcode</label>
+                    <input type="password" id="passcode" placeholder="••••••••" autocomplete="off">
+                </div>
+
+                <button class="btn-submit" onclick="simulateAuthentication()">Initiate Handshake</button>
+
+                <div id="console" class="status-console">
+                    <div id="console-text"></div>
                 </div>
             </div>
+        </div>
+    </main>
 
-            <div id="postsContainer">
-                </div>
-        </main>
-
-        <aside class="trending">
-            <div class="trending-title">What's happening</div>
-            
-            <div class="trend-item">
-                <div class="trend-category">Technology · Trending</div>
-                <div class="trend-topic">#WebDevelopment</div>
-                <div class="trend-volume">125K posts</div>
-            </div>
-            
-            <div class="trend-item">
-                <div class="trend-category">Entertainment · Trending</div>
-                <div class="trend-topic">New Sci-Fi Movie</div>
-                <div class="trend-volume">84K posts</div>
-            </div>
-
-            <div class="trend-item">
-                <div class="trend-category">Sports · Live</div>
-                <div class="trend-topic">Championship Finals</div>
-                <div class="trend-volume">210K posts</div>
-            </div>
-        </aside>
-    </div>
+    <footer class="footer">
+        &copy; 2026 Department of the Treasury. All operations are logged and monitored. IP Address tracking active.
+    </footer>
 
     <script>
-        // Pre-loaded dummy data to make the feed look active
-        let posts = [
-            {
-                id: 1,
-                authorName: "Jane Developer",
-                authorHandle: "@janecodes",
-                initial: "J",
-                color: "#ff5722",
-                content: "Just finished building my first single-page application! The feeling of seeing your code finally work without errors is unmatched. 🚀💻",
-                likes: 42,
-                isLiked: false
-            },
-            {
-                id: 2,
-                authorName: "Alex Smith",
-                authorHandle: "@alex_smith99",
-                initial: "A",
-                color: "#4caf50",
-                content: "Anyone else drink way too much coffee when debugging, or is it just me? ☕😵‍💫",
-                likes: 108,
-                isLiked: false
-            }
-        ];
+        // JavaScript to simulate a strict security verification process
+        async function simulateAuthentication() {
+            const govId = document.getElementById('govId').value;
+            const passcode = document.getElementById('passcode').value;
+            const consoleBox = document.getElementById('console');
+            const consoleText = document.getElementById('console-text');
 
-        // The current user making posts
-        const currentUser = {
-            authorName: "You",
-            authorHandle: "@guest_user",
-            initial: "Y",
-            color: "#1da1f2"
-        };
-
-        // Function to render all posts to the HTML
-        function renderPosts() {
-            const container = document.getElementById('postsContainer');
-            container.innerHTML = ''; // Clear existing posts
-
-            posts.forEach(post => {
-                const postElement = document.createElement('div');
-                postElement.className = 'post';
-                
-                // Set the heart icon depending on like status
-                const heartIcon = post.isLiked ? '❤️' : '🤍';
-                const likeClass = post.isLiked ? 'action-btn liked' : 'action-btn';
-
-                postElement.innerHTML = `
-                    <div class="post-header">
-                        <div class="author-info">
-                            <div class="avatar" style="background-color: ${post.color}">${post.initial}</div>
-                            <div>
-                                <span class="author-name">${post.authorName}</span>
-                                <span class="author-handle">${post.authorHandle}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="post-content">
-                        ${post.content}
-                    </div>
-                    <div class="post-footer">
-                        <button class="action-btn">💬 Reply</button>
-                        <button class="action-btn">🔁 Repost</button>
-                        <button class="${likeClass}" onclick="toggleLike(${post.id})">
-                            ${heartIcon} ${post.likes}
-                        </button>
-                    </div>
-                `;
-                container.appendChild(postElement);
-            });
-        }
-
-        // Function to handle creating a new post
-        function createPost() {
-            const input = document.getElementById('postInput');
-            const content = input.value.trim();
-
-            if (content === "") {
-                alert("Please write something before posting!");
+            if (!govId || !passcode) {
+                alert("Security Violation: All fields require input.");
                 return;
             }
 
-            // Create a new post object
-            const newPost = {
-                id: Date.now(), // simple unique ID based on timestamp
-                authorName: currentUser.authorName,
-                authorHandle: currentUser.authorHandle,
-                initial: currentUser.initial,
-                color: currentUser.color,
-                content: content,
-                likes: 0,
-                isLiked: false
-            };
+            // Display the console
+            consoleBox.style.display = 'block';
+            consoleText.innerHTML = '';
 
-            // Add new post to the BEGINNING of the array
-            posts.unshift(newPost);
+            // Array of fake security terminal messages
+            const sequence = [
+                "Establishing secure TLS 1.3 connection...",
+                "Verifying SSL certificates...",
+                "Routing through Encrypted Tunnel...",
+                "Checking Government ID format...",
+                "Querying Global Clearance Database...",
+                "Analyzing User IP and Geolocation...",
+                "Alert: Unknown IP detected.",
+                "Executing secondary verification protocols...",
+                "<span style='color: #D32F2F;'>ERROR: Biometric signature missing.</span>",
+                "<span style='color: #D32F2F;'>ACCESS DENIED. Connection Terminated.</span>",
+                "Logging IP for security review..."
+            ];
 
-            // Clear input and re-render
-            input.value = "";
-            renderPosts();
-        }
+            // Helper function to simulate terminal typing delay
+            const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-        // Function to handle liking/unliking a post
-        function toggleLike(postId) {
-            // Find the post by ID
-            const post = posts.find(p => p.id === postId);
-            
-            if (post) {
-                if (post.isLiked) {
-                    post.likes -= 1;
-                    post.isLiked = false;
-                } else {
-                    post.likes += 1;
-                    post.isLiked = true;
-                }
-                renderPosts();
+            // Run the fake authentication sequence
+            for (let i = 0; i < sequence.length; i++) {
+                consoleText.innerHTML += sequence[i] + "<br>";
+                // Scroll to bottom of console
+                consoleBox.scrollTop = consoleBox.scrollHeight;
+                
+                // Add a random delay between 400ms and 1200ms for realism
+                const delay = Math.floor(Math.random() * 800) + 400;
+                await sleep(delay);
             }
         }
-
-        // Initial render when the page loads
-        renderPosts();
     </script>
 </body>
 </html>
